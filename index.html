@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سندبان | مدیریت اسناد</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,sans-serif;
+background:#eef3f8;
+color:#183153;
+}
+header{
+background:#123b70;
+color:white;
+padding:30px 15px;
+text-align:center;
+}
+header h1{font-size:32px;margin:0 0 10px}
+main{
+max-width:550px;
+margin:25px auto;
+padding:15px;
+}
+.card{
+background:white;
+padding:22px;
+border-radius:16px;
+box-shadow:0 4px 15px #0001;
+margin-bottom:18px;
+}
+h2{font-size:19px}
+input{width:100%;margin:15px 0}
+button{
+width:100%;
+padding:14px;
+border:0;
+border-radius:10px;
+background:#1265b5;
+color:white;
+font-size:16px;
+margin-top:10px;
+}
+button:disabled{opacity:.5}
+#result{overflow-wrap:anywhere;line-height:2}
+footer{text-align:center;padding:20px;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<h1>📁 سندبان</h1>
+<p>همراه هوشمند مدیریت اسناد شما</p>
+</header>
+
+<main>
+<section class="card">
+<h2>انتخاب فایل</h2>
+<p>فایل PDF یا تصویر خود را انتخاب کنید.</p>
+<input type="file" id="file"
+accept=".pdf,.jpg,.jpeg,.png">
+<button onclick="checkFile()">بررسی فایل</button>
+<div id="result">هنوز فایلی انتخاب نشده است.</div>
+</section>
+
+<section class="card">
+<h2>امکانات سندبان</h2>
+<p>✓ انتخاب فایل PDF</p>
+<p>✓ انتخاب تصاویر</p>
+<p>✓ نمایش نام و حجم فایل</p>
+<p>✓ آماده توسعه برای ابزارهای پیشرفته PDF</p>
+</section>
+</main>
+
+<footer>سندبان © 2026</footer>
+
+<script>
+function checkFile(){
+const f=document.getElementById('file').files[0];
+const r=document.getElementById('result');
+if(!f){
+r.textContent='لطفاً یک فایل انتخاب کنید.';
+return;
+}
+const size=(f.size/1024).toFixed(2);
+r.innerHTML='نام فایل: '+f.name+
+'<br>حجم فایل: '+size+' کیلوبایت'+
+'<br>نوع فایل: '+f.type;
+}
+</script>
+</body>
+</html>
