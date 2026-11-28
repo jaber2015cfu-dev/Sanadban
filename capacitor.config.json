@@ -1,0 +1,8 @@
+{
+  "appId": "com.jaber.sanadban",
+  "appName": "سندبان",
+  "webDir": ".",
+  "server": {
+    "androidScheme": "https"
+  }
+}
