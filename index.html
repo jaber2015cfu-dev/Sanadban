@@ -27,6 +27,13 @@ button{border:0;border-radius:10px;padding:12px 15px;background:linear-gradient(
 <header><div class="logo">▤</div><h1>سندبان</h1><p>همراه هوشمند مدیریت و ویرایش اسناد</p></header>
 <main>
 <div class="welcome"><h2>فضای کاری اسناد</h2><p>ابزارهای کاربردی PDF و تصویر؛ فایل‌ها در همین مرورگر پردازش می‌شوند و به سرور ارسال نمی‌شوند.</p></div>
+<section class="card" style="margin-bottom:16px">
+  <h3>طرح‌های استفاده از سندبان</h3>
+  <div class="grid">
+    <div><strong style="color:var(--gold2)">رایگان</strong><p>نمایش PDF، تبدیل عکس به PDF و ابزارهای پایه برای استفاده روزمره.</p><span class="note">در نسخه فعلی قابل استفاده است.</span></div>
+    <div><strong style="color:var(--gold2)">سندبان حرفه‌ای</strong><p>طرح پیشنهادی شامل پردازش پیشرفته‌تر، ابزارهای گروهی و امکانات ویژه برای کاربران حرفه‌ای.</p><span class="note">پرداخت و فعال‌سازی نسخه حرفه‌ای هنوز راه‌اندازی نشده است؛ در این نسخه خریدی انجام نمی‌شود.</span></div>
+  </div>
+</section>
 <div class="grid">
 <section class="card"><div class="icon">📄</div><h3>نمایش و بررسی PDF</h3><p>فایل PDF را انتخاب کنید و پیش‌نمایش آن را ببینید.</p><div class="filebox"><input id="viewFile" type="file" accept="application/pdf,.pdf"></div><button onclick="previewPdf()">نمایش فایل</button><div id="viewStatus" class="status"></div></section>
 <section class="card"><div class="icon">🖼️</div><h3>تبدیل عکس به PDF</h3><p>یک یا چند تصویر را به یک سند PDF تبدیل و ذخیره کنید.</p><div class="filebox"><input id="images" type="file" accept="image/*" multiple></div><button onclick="imagesToPdf()">ساخت PDF از تصاویر</button><div id="imageStatus" class="status"></div></section>
@@ -37,7 +44,7 @@ button{border:0;border-radius:10px;padding:12px 15px;background:linear-gradient(
 </div>
 <div class="card viewer" id="viewer"><h3>پیش‌نمایش سند</h3><iframe id="pdfFrame" title="پیش‌نمایش PDF"></iframe></div>
 </main>
-<footer>سندبان © ۲۰۲۶ — ساخته‌شده با احترام به حریم خصوصی شما</footer>
+<footer>سندبان © ۲۰۲۶ — ساخته‌شده با احترام به حریم خصوصی شما<br><a href="privacy.html" style="color:var(--gold2)">حریم خصوصی</a> · <a href="terms.html" style="color:var(--gold2)">شرایط استفاده</a> · <a href="https://github.com/jaber2015cfu-dev/Sanadban/issues" style="color:var(--gold2)">پشتیبانی و گزارش مشکل</a></footer>
 <script>
 const $=id=>document.getElementById(id);
 function status(id,msg){$(id).textContent=msg}
