@@ -1,94 +1,53 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سندبان | مدیریت اسناد</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0d">
+<title>سندبان | مدیریت هوشمند اسناد</title>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Tahoma,sans-serif;
-background:#eef3f8;
-color:#183153;
-}
-header{
-background:#123b70;
-color:white;
-padding:30px 15px;
-text-align:center;
-}
-header h1{font-size:32px;margin:0 0 10px}
-main{
-max-width:550px;
-margin:25px auto;
-padding:15px;
-}
-.card{
-background:white;
-padding:22px;
-border-radius:16px;
-box-shadow:0 4px 15px #0001;
-margin-bottom:18px;
-}
-h2{font-size:19px}
-input{width:100%;margin:15px 0}
-button{
-width:100%;
-padding:14px;
-border:0;
-border-radius:10px;
-background:#1265b5;
-color:white;
-font-size:16px;
-margin-top:10px;
-}
-button:disabled{opacity:.5}
-#result{overflow-wrap:anywhere;line-height:2}
-footer{text-align:center;padding:20px;color:#64748b}
+:root{--bg:#0b0b0d;--panel:#151518;--panel2:#1c1c20;--gold:#d6b56d;--gold2:#f0d99c;--muted:#a6a3a0;--line:#302d28;--white:#f7f4ed}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3a2d17 0,transparent 42%),var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:30px 18px 22px;text-align:center;border-bottom:1px solid var(--line);background:#0b0b0dcc}
+.logo{width:58px;height:58px;border:1px solid #806a3e;border-radius:18px;display:grid;place-items:center;margin:0 auto 12px;color:var(--gold2);font-size:29px;background:linear-gradient(145deg,#282116,#111)}
+h1{margin:0;color:var(--gold2);font-size:30px;letter-spacing:-1px}header p{color:var(--muted);margin:10px 0 0;font-size:13px}
+main{max-width:980px;margin:26px auto;padding:0 16px 40px}.welcome{margin-bottom:20px}.welcome h2{font-size:20px;margin:0 0 8px}.welcome p{font-size:13px;color:var(--muted);line-height:1.9;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:linear-gradient(150deg,#1b1b1f,#121214);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 12px 35px #0004}
+.card h3{font-size:16px;margin:0 0 8px;color:var(--gold2)}.card p{font-size:12px;color:var(--muted);line-height:1.8;min-height:37px;margin:0 0 13px}
+.icon{font-size:24px;margin-bottom:12px}.filebox{border:1px dashed #77633c;border-radius:13px;padding:14px;text-align:center;background:#d6b56d0a}
+input[type=file]{width:100%;font-size:12px;color:var(--muted)}input[type=number],input[type=text]{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#101012;color:var(--white);margin:7px 0 10px}
+button{border:0;border-radius:10px;padding:12px 15px;background:linear-gradient(120deg,#b89550,#e4ca89);color:#17130b;font-weight:bold;font-family:inherit;cursor:pointer;width:100%;margin-top:10px}button:disabled{opacity:.5;cursor:not-allowed}button.secondary{background:#282621;color:var(--gold2);border:1px solid #594a2e}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.status{margin-top:13px;font-size:12px;color:var(--gold2);line-height:1.9;overflow-wrap:anywhere}.viewer{margin-top:18px;display:none}.viewer iframe{width:100%;height:520px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.note{font-size:11px;color:#8d8981;line-height:1.8;margin-top:10px}footer{text-align:center;padding:22px;color:#77716a;font-size:11px;border-top:1px solid var(--line)}
+@media(max-width:500px){h1{font-size:26px}.actions{grid-template-columns:1fr}.viewer iframe{height:420px}}
 </style>
 </head>
 <body>
-<header>
-<h1>📁 سندبان</h1>
-<p>همراه هوشمند مدیریت اسناد شما</p>
-</header>
-
+<header><div class="logo">▤</div><h1>سندبان</h1><p>همراه هوشمند مدیریت و ویرایش اسناد</p></header>
 <main>
-<section class="card">
-<h2>انتخاب فایل</h2>
-<p>فایل PDF یا تصویر خود را انتخاب کنید.</p>
-<input type="file" id="file"
-accept=".pdf,.jpg,.jpeg,.png">
-<button onclick="checkFile()">بررسی فایل</button>
-<div id="result">هنوز فایلی انتخاب نشده است.</div>
-</section>
-
-<section class="card">
-<h2>امکانات سندبان</h2>
-<p>✓ انتخاب فایل PDF</p>
-<p>✓ انتخاب تصاویر</p>
-<p>✓ نمایش نام و حجم فایل</p>
-<p>✓ آماده توسعه برای ابزارهای پیشرفته PDF</p>
-</section>
+<div class="welcome"><h2>فضای کاری اسناد</h2><p>ابزارهای کاربردی PDF و تصویر؛ فایل‌ها در همین مرورگر پردازش می‌شوند و به سرور ارسال نمی‌شوند.</p></div>
+<div class="grid">
+<section class="card"><div class="icon">📄</div><h3>نمایش و بررسی PDF</h3><p>فایل PDF را انتخاب کنید و پیش‌نمایش آن را ببینید.</p><div class="filebox"><input id="viewFile" type="file" accept="application/pdf,.pdf"></div><button onclick="previewPdf()">نمایش فایل</button><div id="viewStatus" class="status"></div></section>
+<section class="card"><div class="icon">🖼️</div><h3>تبدیل عکس به PDF</h3><p>یک یا چند تصویر را به یک سند PDF تبدیل و ذخیره کنید.</p><div class="filebox"><input id="images" type="file" accept="image/*" multiple></div><button onclick="imagesToPdf()">ساخت PDF از تصاویر</button><div id="imageStatus" class="status"></div></section>
+<section class="card"><div class="icon">🔗</div><h3>ادغام PDF</h3><p>چند فایل PDF را به ترتیب انتخاب در یک فایل ادغام کنید.</p><div class="filebox"><input id="mergeFiles" type="file" accept="application/pdf,.pdf" multiple></div><button onclick="mergePdfs()">ادغام و دریافت</button><div id="mergeStatus" class="status"></div></section>
+<section class="card"><div class="icon">✂️</div><h3>جداسازی صفحات PDF</h3><p>بازه صفحات موردنظر را جدا کرده و به صورت PDF دریافت کنید.</p><div class="filebox"><input id="splitFile" type="file" accept="application/pdf,.pdf"></div><label class="note">از صفحه</label><input id="fromPage" type="number" min="1" value="1"><label class="note">تا صفحه</label><input id="toPage" type="number" min="1" value="1"><button onclick="splitPdf()">استخراج صفحات</button><div id="splitStatus" class="status"></div></section>
+<section class="card"><div class="icon">🔄</div><h3>چرخش صفحات PDF</h3><p>تمام صفحات سند را ۹۰، ۱۸۰ یا ۲۷۰ درجه بچرخانید.</p><div class="filebox"><input id="rotateFile" type="file" accept="application/pdf,.pdf"></div><label class="note">زاویه چرخش</label><select id="angle" style="width:100%;padding:11px;border-radius:10px;background:#101012;color:#fff;border:1px solid #302d28"><option value="90">۹۰ درجه</option><option value="180">۱۸۰ درجه</option><option value="270">۲۷۰ درجه</option></select><button onclick="rotatePdf()">چرخش و دریافت</button><div id="rotateStatus" class="status"></div></section>
+<section class="card"><div class="icon">✍️</div><h3>درباره سندبان</h3><p>نسخه آغازین ابزارهای مدیریت اسناد با طراحی تیره و طلایی.</p><div class="status">طراح و سازنده: جابر علی‌پور اشیانی</div><div class="note">ویرایش محتوای متنی PDF در این نسخه فعال نیست؛ ابزارهای پردازش صفحات و فایل‌ها فعال‌اند.</div></section>
+</div>
+<div class="card viewer" id="viewer"><h3>پیش‌نمایش سند</h3><iframe id="pdfFrame" title="پیش‌نمایش PDF"></iframe></div>
 </main>
-
-<footer>سندبان © 2026</footer>
-
+<footer>سندبان © ۲۰۲۶ — ساخته‌شده با احترام به حریم خصوصی شما</footer>
 <script>
-function checkFile(){
-const f=document.getElementById('file').files[0];
-const r=document.getElementById('result');
-if(!f){
-r.textContent='لطفاً یک فایل انتخاب کنید.';
-return;
-}
-const size=(f.size/1024).toFixed(2);
-r.innerHTML='نام فایل: '+f.name+
-'<br>حجم فایل: '+size+' کیلوبایت'+
-'<br>نوع فایل: '+f.type;
-}
+const $=id=>document.getElementById(id);
+function status(id,msg){$(id).textContent=msg}
+function requireLib(){if(!window.PDFLib)throw new Error('کتابخانه پردازش PDF بارگذاری نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.')}
+function download(bytes,name){const blob=new Blob([bytes],{type:'application/pdf'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+async function previewPdf(){try{const f=$('viewFile').files[0];if(!f)throw new Error('ابتدا یک فایل PDF انتخاب کنید.');if(f.type!=='application/pdf'&&!f.name.toLowerCase().endsWith('.pdf'))throw new Error('فایل انتخاب‌شده PDF نیست.');const url=URL.createObjectURL(f);$('pdfFrame').src=url;$('viewer').style.display='block';status('viewStatus','پیش‌نمایش آماده است.')}catch(e){status('viewStatus',e.message)}}
+async function imagesToPdf(){try{requireLib();const files=[...$('images').files];if(!files.length)throw new Error('حداقل یک تصویر انتخاب کنید.');const pdf=await PDFLib.PDFDocument.create();for(const f of files){const bytes=await f.arrayBuffer();let img;if(f.type==='image/jpeg'||/\.jpe?g$/i.test(f.name))img=await pdf.embedJpg(bytes);else if(f.type==='image/png'||/\.png$/i.test(f.name))img=await pdf.embedPng(bytes);else throw new Error('فعلاً فقط تصاویر JPG و PNG پشتیبانی می‌شوند.');const page=pdf.addPage([img.width,img.height]);page.drawImage(img,{x:0,y:0,width:img.width,height:img.height})}download(await pdf.save(),'sanadban-images.pdf');status('imageStatus','فایل PDF ساخته و دانلود شد.')}catch(e){status('imageStatus',e.message)}}
+async function mergePdfs(){try{requireLib();const files=[...$('mergeFiles').files];if(files.length<2)throw new Error('برای ادغام، دست‌کم دو فایل PDF انتخاب کنید.');const out=await PDFLib.PDFDocument.create();for(const f of files){const src=await PDFLib.PDFDocument.load(await f.arrayBuffer());const pages=await out.copyPages(src,src.getPageIndices());pages.forEach(p=>out.addPage(p))}download(await out.save(),'sanadban-merged.pdf');status('mergeStatus','فایل‌ها با موفقیت ادغام شدند.')}catch(e){status('mergeStatus','خطا: '+e.message)}}
+async function splitPdf(){try{requireLib();const f=$('splitFile').files[0];if(!f)throw new Error('یک فایل PDF انتخاب کنید.');const src=await PDFLib.PDFDocument.load(await f.arrayBuffer());const a=Number($('fromPage').value),b=Number($('toPage').value);if(!Number.isInteger(a)||!Number.isInteger(b)||a<1||b<a||b>src.getPageCount())throw new Error('بازه صفحات معتبر نیست. تعداد صفحات فایل: '+src.getPageCount());const out=await PDFLib.PDFDocument.create();const pages=await out.copyPages(src,Array.from({length:b-a+1},(_,i)=>a-1+i));pages.forEach(p=>out.addPage(p));download(await out.save(),'sanadban-pages-'+a+'-'+b+'.pdf');status('splitStatus','صفحات '+a+' تا '+b+' جدا و دانلود شدند.')}catch(e){status('splitStatus','خطا: '+e.message)}}
+async function rotatePdf(){try{requireLib();const f=$('rotateFile').files[0];if(!f)throw new Error('یک فایل PDF انتخاب کنید.');const pdf=await PDFLib.PDFDocument.load(await f.arrayBuffer());const angle=Number($('angle').value);pdf.getPages().forEach(p=>p.setRotation(PDFLib.degrees((p.getRotation().angle+angle)%360)));download(await pdf.save(),'sanadban-rotated.pdf');status('rotateStatus','تمام صفحات چرخانده و دانلود شدند.')}catch(e){status('rotateStatus','خطا: '+e.message)}}
+$('splitFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{requireLib();const p=await PDFLib.PDFDocument.load(await f.arrayBuffer());$('toPage').value=p.getPageCount();$('toPage').max=p.getPageCount()}catch{}});
 </script>
-</body>
-</html>
+</body></html>
