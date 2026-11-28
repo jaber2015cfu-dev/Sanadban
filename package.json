@@ -4,7 +4,8 @@
   "private": true,
   "description": "Sanadban document management app",
   "scripts": {
-    "android:sync": "cap sync android"
+    "prepare:web": "mkdir -p www && cp index.html www/index.html",
+    "android:sync": "npm run prepare:web && cap sync android"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
