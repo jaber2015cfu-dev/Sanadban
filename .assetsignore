@@ -1,0 +1,21 @@
+# Keep backend and development files out of public static assets
+/server/
+/.github/
+/scripts/
+/android/
+/node_modules/
+.env
+.env.*
+.gitignore
+.assetsignore
+wrangler.jsonc
+render.yaml
+package.json
+package-lock.json
+bun.lock
+pnpm-lock.yaml
+yarn.lock
+README.md
+ANDROID.md
+FREEMIUM_PLAN.md
+STORE_LISTING_FA.md
