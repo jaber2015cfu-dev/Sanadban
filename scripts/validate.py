@@ -30,5 +30,5 @@ assert (ROOT / "sw.js").exists(), "Service worker missing"
 assert (ROOT / "icon.svg").exists(), "App icon missing"
 assert manifest.get("name") and manifest.get("start_url"), "Manifest metadata incomplete"
 for feature in ("previewPdf", "imagesToPdf", "mergePdfs", "splitPdf", "rotatePdf", "deletePdfPages", "numberPdfPages"):
-    assert re.search(r"function\\s+" + feature + r"\\s*\\(", html), f"Missing feature: {feature}"
+    assert re.search(r"function\s+" + feature + r"\s*\(", html), f"Missing feature: {feature}"
 print("Sanadban static checks passed.")
