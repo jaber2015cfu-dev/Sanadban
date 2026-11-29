@@ -19,7 +19,15 @@ label{display:block;font-size:11px;color:var(--muted);margin-top:7px}button{bord
 <header><div class="logo">▤</div><h1>سندبان</h1><p>همراه هوشمند مدیریت و پردازش اسناد</p><button id="installApp" type="button" hidden style="max-width:210px">نصب سندبان روی دستگاه</button></header>
 <main>
 <div class="welcome"><h2>فضای کاری اسناد</h2><p>ابزارهای کاربردی PDF در یک محیط ساده؛ فایل‌های شما در مرورگر دستگاه پردازش می‌شوند.</p></div>
-<section class="plan"><h3>طرح‌های استفاده از سندبان</h3><div class="plans"><div><strong style="color:var(--gold2)">رایگان</strong><p>نمایش PDF، تبدیل تصویر به PDF و ابزارهای پایه برای استفاده روزمره.</p><span class="tag">فعال در این نسخه</span></div><div><strong style="color:var(--gold2)">سندبان حرفه‌ای</strong><p>طرح تجاری پیشنهادی برای امکانات پیشرفته و استفاده حرفه‌ای.</p><span class="tag">پرداخت و فعال‌سازی هنوز راه‌اندازی نشده است.</span></div></div></section>
+<section class="plan"><h3>اشتراک سندبان</h3><div class="plans">
+<div><strong style="color:var(--gold2)">رایگان</strong><p>ابزارهای پایه PDF برای استفاده روزمره.</p><span class="tag">همیشه رایگان</span></div>
+<div><strong style="color:var(--gold2)">حرفه‌ای ماهانه</strong><p id="monthlyPrice">در حال دریافت قیمت…</p><button type="button" data-buy-plan="monthly" disabled>خرید اشتراک ماهانه</button></div>
+<div><strong style="color:var(--gold2)">حرفه‌ای سالانه</strong><p id="yearlyPrice">در حال دریافت قیمت…</p><button type="button" data-buy-plan="yearly" disabled>خرید اشتراک سالانه</button></div>
+</div>
+<label for="buyerEmail">ایمیل دریافت کد فعال‌سازی</label><input id="buyerEmail" type="text" inputmode="email" autocomplete="email" placeholder="name@example.com">
+<div id="paymentStatus" class="status" role="status" aria-live="polite">قیمت‌ها پس از راه‌اندازی سرور پرداخت نمایش داده می‌شوند.</div>
+<p class="note">پرداخت امن از طریق زرین‌پال انجام می‌شود. فعال‌سازی فقط پس از تأیید سروری تراکنش صورت می‌گیرد.</p>
+</section>
 <div class="grid">
 <section class="card"><div class="icon">📄</div><h3>نمایش و بررسی PDF</h3><p>انتخاب فایل و مشاهده پیش‌نمایش آن.</p><div class="filebox"><input id="viewFile" type="file" accept="application/pdf,.pdf"></div><button onclick="previewPdf()">نمایش فایل</button><div id="viewStatus" class="status" aria-live="polite"></div></section>
 <section class="card"><div class="icon">🖼️</div><h3>تبدیل تصویر به PDF</h3><p>تبدیل یک یا چند تصویر JPG و PNG به یک فایل PDF.</p><div class="filebox"><input id="images" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple></div><button onclick="imagesToPdf()">ساخت PDF</button><div id="imageStatus" class="status" aria-live="polite"></div></section>
@@ -57,4 +65,4 @@ async function deletePdfPages(){try{requireLib();const f=checkPdf($('deleteFile'
 async function numberPdfPages(){try{requireLib();const f=checkPdf($('numberFile').files[0]);const pdf=await PDFLib.PDFDocument.load(await f.arrayBuffer());const start=Number($('numberStart').value);if(!Number.isInteger(start)||start<1||start+pdf.getPageCount()-1>999999)throw new Error('شماره شروع معتبر نیست.');const font=await pdf.embedFont(PDFLib.StandardFonts.Helvetica);pdf.getPages().forEach((page,i)=>{const size=10,text=String(start+i),width=font.widthOfTextAtSize(text,size);page.drawText(text,{x:(page.getWidth()-width)/2,y:18,size,font,color:PDFLib.rgb(.35,.35,.35)})});download(await pdf.save(),'sanadban-numbered.pdf');status('numberStatus','شماره صفحات افزوده شد.')}catch(e){report('numberStatus',e)}}
 $('splitFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{checkPdf(f);requireLib();const p=await PDFLib.PDFDocument.load(await f.arrayBuffer());$('toPage').value=p.getPageCount();$('toPage').max=p.getPageCount()}catch(err){report('splitStatus',err)}});
 </script>
-</body></html>
+<script src="./payment-config.js"></script><script defer src="./payment.js"></script>\n</body></html>
