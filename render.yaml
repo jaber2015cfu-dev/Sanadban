@@ -1,0 +1,33 @@
+databases:
+  - name: sanadban-db
+    plan: basic-256mb
+    databaseName: sanadban
+    user: sanadban
+
+services:
+  - type: web
+    name: sanadban
+    runtime: node
+    plan: starter
+    buildCommand: npm install --prefix server
+    startCommand: npm start --prefix server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sanadban-db
+          property: connectionString
+      - key: ZARINPAL_MERCHANT_ID
+        sync: false
+      - key: ZARINPAL_SANDBOX
+        value: "true"
+      - key: LICENSE_SECRET
+        generateValue: true
+      - key: MONTHLY_PRICE_TOMAN
+        sync: false
+      - key: YEARLY_PRICE_TOMAN
+        sync: false
+      - key: PUBLIC_BASE_URL
+        value: https://sanadban.onrender.com
