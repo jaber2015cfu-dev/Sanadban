@@ -6,6 +6,33 @@
     const el = $('paymentStatus');
     if (el) { el.textContent = text; el.style.color = error ? '#ff9b8f' : '#f0d99c'; }
   };
+  const licenseInput = $('licenseKey');
+  const savedLicense = localStorage.getItem('sanadban_license') || '';
+  if (licenseInput && savedLicense) licenseInput.value = savedLicense;
+  window.requirePremium = async function() {
+    const key = localStorage.getItem('sanadban_license') || '';
+    if (!key) throw new Error('برای این ابزار، اشتراک حرفه‌ای را خریداری و کد فعال‌سازی را وارد کنید.');
+    const res = await fetch(api + '/api/licenses/validate', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({licenseKey:key})
+    });
+    const data = await res.json();
+    if (!res.ok || !data.valid) throw new Error(data.error || 'مجوز حرفه‌ای معتبر نیست یا اعتبار آن پایان یافته است.');
+  };
+  $('activateLicense')?.addEventListener('click', async () => {
+    const key = licenseInput.value.trim().toUpperCase();
+    if (!key) { message('کد فعال‌سازی را وارد کنید.', true); return; }
+    localStorage.setItem('sanadban_license', key);
+    try {
+      await window.requirePremium();
+      $('licenseStatus').textContent = 'اشتراک حرفه‌ای معتبر است و ابزارهای پیشرفته فعال شدند.';
+      message('اشتراک حرفه‌ای با موفقیت فعال شد.');
+    } catch (e) {
+      localStorage.removeItem('sanadban_license');
+      $('licenseStatus').textContent = e.message;
+      $('licenseStatus').style.color = '#ff9b8f';
+    }
+  });
   async function loadPlans() {
     try {
       const res = await fetch(api + '/api/plans');
