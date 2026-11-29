@@ -40,3 +40,11 @@ jobs:
           node --check /tmp/sanadban-inline.js
       - name: Check service worker syntax
         run: node --check sw.js
+      - name: Check payment client syntax
+        run: node --check payment.js
+      - name: Check payment server syntax
+        run: node --check server/index.mjs
+      - name: Install payment server dependencies
+        run: npm install --prefix server
+      - name: Check payment server package
+        run: npm run check --prefix server
