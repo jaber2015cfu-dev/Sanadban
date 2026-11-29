@@ -43,7 +43,7 @@ function hashLicense(key) {
   return crypto.createHash('sha256').update(key).digest('hex');
 }
 function makeLicense(orderId) {
-  const digest = crypto.createHmac('sha256', licenseSecret).update(orderId).digest('base64url').slice(0, 32).toUpperCase();
+  const digest = crypto.createHmac('sha256', licenseSecret).update(orderId).digest('hex').slice(0, 32).toUpperCase();
   return 'SANAD-' + digest.match(/.{1,4}/g).join('-');
 }
 function escapeHtml(value) {
@@ -163,7 +163,7 @@ app.get('/api/payments/zarinpal/callback', async (req, res) => {
     return res.status(502).send('تأیید پرداخت انجام نشد؛ شماره سفارش را برای پشتیبانی نگه دارید.');
   } finally { client.release(); }
 });
-app.post('/api/licenses/validate', async (req, res) => {
+app.post('/api/licenses/validate', rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false }), async (req, res) => {
   if (!pool) return res.status(503).json({ valid: false });
   const key = typeof req.body?.licenseKey === 'string' ? req.body.licenseKey.trim().toUpperCase() : '';
   if (!/^SANAD(?:-[A-Z0-9]{4}){8}$/.test(key)) return res.status(400).json({ valid: false, error: 'قالب کد فعال‌سازی معتبر نیست.' });
