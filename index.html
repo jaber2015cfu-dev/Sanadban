@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0b0d"><meta name="description" content="سندبان؛ ابزار امن و ساده مدیریت، تبدیل و پردازش فایل‌های PDF">
+<meta name="theme-color" content="#0b0b0d"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="description" content="سندبان؛ ابزار امن و ساده مدیریت، تبدیل و پردازش فایل‌های PDF">
 <title>سندبان | مدیریت هوشمند اسناد</title>
 <script defer src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <style>
@@ -16,7 +16,7 @@ label{display:block;font-size:11px;color:var(--muted);margin-top:7px}button{bord
 </style>
 </head>
 <body>
-<header><div class="logo">▤</div><h1>سندبان</h1><p>همراه هوشمند مدیریت و پردازش اسناد</p></header>
+<header><div class="logo">▤</div><h1>سندبان</h1><p>همراه هوشمند مدیریت و پردازش اسناد</p><button id="installApp" type="button" hidden style="max-width:210px">نصب سندبان روی دستگاه</button></header>
 <main>
 <div class="welcome"><h2>فضای کاری اسناد</h2><p>ابزارهای کاربردی PDF در یک محیط ساده؛ فایل‌های شما در مرورگر دستگاه پردازش می‌شوند.</p></div>
 <section class="plan"><h3>طرح‌های استفاده از سندبان</h3><div class="plans"><div><strong style="color:var(--gold2)">رایگان</strong><p>نمایش PDF، تبدیل تصویر به PDF و ابزارهای پایه برای استفاده روزمره.</p><span class="tag">فعال در این نسخه</span></div><div><strong style="color:var(--gold2)">سندبان حرفه‌ای</strong><p>طرح تجاری پیشنهادی برای امکانات پیشرفته و استفاده حرفه‌ای.</p><span class="tag">پرداخت و فعال‌سازی هنوز راه‌اندازی نشده است.</span></div></div></section>
@@ -35,6 +35,11 @@ label{display:block;font-size:11px;color:var(--muted);margin-top:7px}button{bord
 </main>
 <footer>سندبان © ۲۰۲۶<br><a href="privacy.html">حریم خصوصی</a> · <a href="terms.html">شرایط استفاده</a> · <a href="https://github.com/jaber2015cfu-dev/Sanadban/issues">پشتیبانی و گزارش مشکل</a></footer>
 <script>
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;const button=document.getElementById('installApp');button.hidden=false;});
+document.getElementById('installApp').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;document.getElementById('installApp').hidden=true;});
+window.addEventListener('appinstalled',()=>{const button=document.getElementById('installApp');button.hidden=true;});
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 const $=id=>document.getElementById(id);
 const MAX_FILE_SIZE=100*1024*1024;
 function status(id,msg){$(id).textContent=msg}
