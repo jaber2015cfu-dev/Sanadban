@@ -44,7 +44,7 @@
         btn.disabled = !data.plans[btn.dataset.buyPlan].enabled;
       });
     } catch (e) {
-      message('سرویس پرداخت هنوز روی میزبان فعال نشده است. برای فعال‌سازی، نسخه کامل را با Render مستقر کنید.', true);
+      message('سرویس پرداخت هنوز روی میزبان فعال نشده است. راه‌اندازی Cloudflare و اتصال پایگاه داده D1 لازم است.', true);
       document.querySelectorAll('[data-buy-plan]').forEach(btn => btn.disabled = true);
     }
   }

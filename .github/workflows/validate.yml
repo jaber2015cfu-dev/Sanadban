@@ -1,7 +1,7 @@
 name: Validate Sanadban
 on:
   push:
-    branches: [main, feature/pwa-release-readiness, feature/zarinpal-payments]
+    branches: [main, feature/pwa-release-readiness, feature/zarinpal-payments, feature/cloudflare-free-deploy]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -48,3 +48,6 @@ jobs:
         run: npm install --prefix server
       - name: Check payment server package
         run: npm run check --prefix server
+
+      - name: Check Cloudflare Pages function syntax
+        run: node --check 'functions/api/[[path]].js'
