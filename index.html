@@ -19,14 +19,12 @@ label{display:block;font-size:11px;color:var(--muted);margin-top:7px}button{bord
 <header><div class="logo">▤</div><h1>سندبان</h1><p>همراه هوشمند مدیریت و پردازش اسناد</p><button id="installApp" type="button" hidden style="max-width:210px">نصب سندبان روی دستگاه</button></header>
 <main>
 <div class="welcome"><h2>فضای کاری اسناد</h2><p>ابزارهای کاربردی PDF در یک محیط ساده؛ فایل‌های شما در مرورگر دستگاه پردازش می‌شوند.</p></div>
-<section class="plan"><h3>اشتراک سندبان</h3><div class="plans">
-<div><strong style="color:var(--gold2)">رایگان</strong><p>ابزارهای پایه PDF برای استفاده روزمره.</p><span class="tag">همیشه رایگان</span></div>
-<div><strong style="color:var(--gold2)">حرفه‌ای ماهانه</strong><p id="monthlyPrice">در حال دریافت قیمت…</p><button type="button" data-buy-plan="monthly" disabled>خرید اشتراک ماهانه</button></div>
-<div><strong style="color:var(--gold2)">حرفه‌ای سالانه</strong><p id="yearlyPrice">در حال دریافت قیمت…</p><button type="button" data-buy-plan="yearly" disabled>خرید اشتراک سالانه</button></div>
+<section class="plan"><h3>نسخه رایگان و حرفه‌ای</h3><div class="plans">
+<div><strong style="color:var(--gold2)">نسخه رایگان</strong><p>نمایش PDF و تبدیل تصویر به PDF برای استفاده روزمره.</p><span class="tag">همیشه رایگان</span></div>
+<div><strong style="color:var(--gold2)">نسخه حرفه‌ای دائمی</strong><p>ابزارهای پیشرفته PDF با یک‌بار خرید و بدون تمدید اشتراک.</p><span class="tag">خرید دائمی؛ در حال آماده‌سازی</span></div>
 </div>
-<label for="buyerEmail">ایمیل دریافت کد فعال‌سازی</label><input id="buyerEmail" type="text" inputmode="email" autocomplete="email" placeholder="name@example.com">
-<div id="paymentStatus" class="status" role="status" aria-live="polite">قیمت‌ها پس از راه‌اندازی سرور پرداخت نمایش داده می‌شوند.</div>
-<p class="note">پرداخت امن از طریق زرین‌پال انجام می‌شود. فعال‌سازی فقط پس از تأیید سروری تراکنش صورت می‌گیرد.</p>
+<div id="paymentStatus" class="status" role="status" aria-live="polite">پرداخت آنلاین هنوز فعال نشده است؛ تا زمان راه‌اندازی درگاه، هیچ مبلغی دریافت نمی‌شود.</div>
+<p class="note">مدل عرضه سندبان: رایگان + بازکردن دائمی امکانات حرفه‌ای با یک‌بار پرداخت. فایل‌های شما در مرورگر دستگاه پردازش می‌شوند.</p>
 </section>
 <section class="card" style="margin-bottom:15px"><h3>فعال‌سازی اشتراک حرفه‌ای</h3><p>کد دریافتی پس از پرداخت را وارد کنید تا اعتبار اشتراک از سرور بررسی شود.</p><label for="licenseKey">کد فعال‌سازی</label><input id="licenseKey" type="text" autocomplete="off" placeholder="SANAD-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"><button id="activateLicense" type="button">بررسی و فعال‌سازی</button><div id="licenseStatus" class="status" aria-live="polite"></div></section>
 <div class="grid">
