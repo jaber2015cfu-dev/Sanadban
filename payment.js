@@ -17,6 +17,47 @@
     if (!res.ok || !data.valid) throw new Error(data.error || 'مجوز حرفه‌ای معتبر نیست.');
   };
 
+  const purchaseButton = $('buyLifetime');
+  const purchaseEmail = $('purchaseEmail');
+  const paymentStatus = $('paymentStatus');
+  if (purchaseButton) {
+    fetch(api + '/api/plans').then(r => r.json()).then(data => {
+      const plan = data?.plans?.lifetime;
+      if (!plan?.enabled) {
+        purchaseButton.disabled = true;
+        paymentStatus.textContent = 'درگاه خرید دائمی هنوز از سمت سرور پیکربندی نشده است.';
+      } else {
+        purchaseButton.disabled = false;
+        paymentStatus.textContent = 'قیمت خرید دائمی: ' + Number(plan.priceToman).toLocaleString('fa-IR') + ' تومان؛ فقط یک‌بار پرداخت.';
+      }
+    }).catch(() => {
+      purchaseButton.disabled = true;
+      paymentStatus.textContent = 'ارتباط با سرویس پرداخت برقرار نشد.';
+    });
+    purchaseButton.addEventListener('click', async () => {
+      const email = (purchaseEmail?.value || '').trim();
+      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+        paymentStatus.textContent = 'ایمیل معتبر وارد کنید تا کد مجوز برایتان صادر شود.';
+        return;
+      }
+      purchaseButton.disabled = true;
+      paymentStatus.textContent = 'در حال اتصال امن به درگاه پرداخت...';
+      try {
+        const response = await fetch(api + '/api/payments/zarinpal/request', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({plan:'lifetime', email})
+        });
+        const data = await response.json();
+        if (!response.ok || !data.paymentUrl) throw new Error(data.error || 'ساخت درخواست پرداخت ناموفق بود.');
+        window.location.assign(data.paymentUrl);
+      } catch (error) {
+        paymentStatus.textContent = error.message;
+        purchaseButton.disabled = false;
+      }
+    });
+  }
+
   $('activateLicense')?.addEventListener('click', async () => {
     const key = licenseInput.value.trim().toUpperCase();
     if (!key) {
