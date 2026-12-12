@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 CREATE TABLE payment_orders_new (
   id TEXT PRIMARY KEY,
   email TEXT NOT NULL,
-  plan TEXT NOT NULL CHECK (plan IN ('lifetime')),
+  plan TEXT NOT NULL CHECK (plan IN ('monthly','yearly','lifetime')),
   amount_toman INTEGER NOT NULL CHECK (amount_toman > 0),
   amount_rial INTEGER NOT NULL CHECK (amount_rial = amount_toman * 10),
   authority TEXT UNIQUE,
@@ -13,7 +13,7 @@ CREATE TABLE payment_orders_new (
   paid_at TEXT,
   expires_at TEXT
 );
-INSERT INTO payment_orders_new SELECT id,email,'lifetime',amount_toman,amount_rial,authority,ref_id,status,created_at,paid_at,expires_at FROM payment_orders WHERE plan IN ('monthly','yearly');
+INSERT INTO payment_orders_new SELECT id,email,plan,amount_toman,amount_rial,authority,ref_id,status,created_at,paid_at,expires_at FROM payment_orders;
 CREATE TABLE licenses_new (
   id TEXT PRIMARY KEY,
   order_id TEXT NOT NULL UNIQUE REFERENCES payment_orders_new(id),
@@ -24,10 +24,10 @@ CREATE TABLE licenses_new (
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 INSERT INTO licenses_new SELECT l.id,l.order_id,l.email,l.key_hash,l.status,
-  CASE WHEN o.plan IN ('monthly','yearly') THEN '9999-12-31T23:59:59.000Z' ELSE l.expires_at END,
+  l.expires_at,
   l.created_at
 FROM licenses l JOIN payment_orders o ON o.id=l.order_id
-WHERE o.plan IN ('monthly','yearly');
+;
 DROP TABLE licenses;
 DROP TABLE payment_orders;
 ALTER TABLE payment_orders_new RENAME TO payment_orders;
