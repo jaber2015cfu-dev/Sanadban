@@ -1,7 +1,7 @@
 CREATE TABLE IF NOT EXISTS payment_orders (
   id TEXT PRIMARY KEY,
   email TEXT NOT NULL,
-  plan TEXT NOT NULL CHECK (plan IN ('lifetime')),
+  plan TEXT NOT NULL CHECK (plan IN ('monthly','yearly','lifetime')),
   amount_toman INTEGER NOT NULL CHECK (amount_toman > 0),
   amount_rial INTEGER NOT NULL CHECK (amount_rial = amount_toman * 10),
   authority TEXT UNIQUE,
