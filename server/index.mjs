@@ -35,7 +35,7 @@ function configError() {
   return null;
 }
 function price(plan) {
-  const raw = plan === 'monthly' ? process.env.MONTHLY_PRICE_TOMAN : process.env.YEARLY_PRICE_TOMAN;
+  const raw = plan === 'lifetime' ? process.env.LIFETIME_PRICE_TOMAN : (plan === 'monthly' ? process.env.MONTHLY_PRICE_TOMAN : process.env.YEARLY_PRICE_TOMAN);
   const value = Number(raw);
   return Number.isSafeInteger(value) && value > 0 ? value : null;
 }
@@ -63,8 +63,7 @@ app.get('/api/health', async (_req, res) => {
 });
 app.get('/api/plans', (_req, res) => {
   res.json({ currency: 'IRR', displayCurrency: 'TOMAN', plans: {
-    monthly: { enabled: Boolean(price('monthly')), priceToman: price('monthly'), durationDays: 30 },
-    yearly: { enabled: Boolean(price('yearly')), priceToman: price('yearly'), durationDays: 365 }
+    lifetime: { enabled: Boolean(price('lifetime')), priceToman: price('lifetime'), permanent: true }
   }});
 });
 app.post('/api/payments/zarinpal/request', async (req, res) => {
@@ -72,7 +71,7 @@ app.post('/api/payments/zarinpal/request', async (req, res) => {
   if (problem) return res.status(503).json({ error: problem });
   const { plan, email } = req.body || {};
   const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
-  if (!['monthly','yearly'].includes(plan)) return res.status(400).json({ error: 'طرح انتخاب‌شده معتبر نیست.' });
+  if (plan !== 'lifetime') return res.status(400).json({ error: 'طرح انتخاب‌شده معتبر نیست.' });
   if (cleanEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) return res.status(400).json({ error: 'ایمیل معتبر وارد کنید.' });
   const amountToman = price(plan);
   if (!amountToman || amountToman > 50000000) return res.status(503).json({ error: 'قیمت این طرح هنوز در تنظیمات سرور تعیین نشده است.' });
@@ -90,7 +89,7 @@ app.post('/api/payments/zarinpal/request', async (req, res) => {
       body: JSON.stringify({
         merchant_id: merchantId, amount: amountRial,
         callback_url: baseUrl + '/api/payments/zarinpal/callback',
-        description: plan === 'monthly' ? 'اشتراک ماهانه سندبان حرفه‌ای' : 'اشتراک سالانه سندبان حرفه‌ای',
+        description: 'خرید دائمی نسخه حرفه‌ای سندبان',
         metadata: { email: cleanEmail, order_id: orderId }
       })
     });
@@ -143,9 +142,7 @@ app.get('/api/payments/zarinpal/callback', async (req, res) => {
       await client.query('COMMIT');
       return res.type('html').send(resultPage(false));
     }
-    const duration = order.plan === 'yearly' ? 365 : 30;
-    const existing = await client.query('SELECT expires_at FROM licenses WHERE order_id=$1', [order.id]);
-    const expiry = existing.rows[0]?.expires_at || new Date(Date.now() + duration * 86400000);
+    const expiry = new Date('9999-12-31T23:59:59.000Z');
     await client.query(
       "UPDATE payment_orders SET status='paid', ref_id=$1, paid_at=COALESCE(paid_at,NOW()), expires_at=$2 WHERE id=$3",
       [String(verified.data.ref_id || ''), expiry, order.id]
