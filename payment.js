@@ -36,7 +36,7 @@
     });
     purchaseButton.addEventListener('click', async () => {
       const email = (purchaseEmail?.value || '').trim();
-      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         paymentStatus.textContent = 'ایمیل معتبر وارد کنید تا کد مجوز برایتان صادر شود.';
         return;
       }
