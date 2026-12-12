@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'payment.js'
+      - 'payment-config.js'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+      - 'icon.svg'
       - 'package.json'
       - 'package-lock.json'
       - 'capacitor.config.json'
