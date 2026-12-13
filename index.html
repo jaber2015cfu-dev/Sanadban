@@ -24,14 +24,14 @@ label{display:block;font-size:11px;color:var(--muted);margin-top:7px}button{bord
 <div><strong style="color:var(--gold2)">نسخه حرفه‌ای دائمی</strong><p>ابزارهای پیشرفته PDF با یک‌بار خرید و بدون تمدید اشتراک.</p><span class="tag">قیمت عرضه اولیه: ۴۹٬۰۰۰ تومان · قیمت عادی آینده: ۹۹٬۰۰۰ تومان</span></div>
 </div>
 <div class="buy-box">
-<label for="purchaseEmail">ایمیل برای دریافت کد فعال‌سازی</label>
+<label for="purchaseEmail">ایمیل ثبت سفارش</label>
 <input id="purchaseEmail" type="email" autocomplete="email" placeholder="name@example.com">
 <button id="buyLifetime" type="button">خرید دائمی نسخه حرفه‌ای</button>
 </div>
 <div id="paymentStatus" class="status" role="status" aria-live="polite">با یک‌بار پرداخت، امکانات حرفه‌ای برای همیشه فعال می‌شوند؛ تمدید یا پرداخت ماهانه وجود ندارد.</div>
 <p class="note">مدل عرضه سندبان: رایگان + بازکردن دائمی امکانات حرفه‌ای با یک‌بار پرداخت. فایل‌های شما در مرورگر دستگاه پردازش می‌شوند.</p>
 </section>
-<section class="card" style="margin-bottom:15px"><h3>فعال‌سازی نسخه حرفه‌ای دائمی</h3><p>کد دریافتی پس از پرداخت را وارد کنید تا مجوز دائمی از سرور بررسی شود.</p><label for="licenseKey">کد فعال‌سازی</label><input id="licenseKey" type="text" autocomplete="off" placeholder="SANAD-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"><button id="activateLicense" type="button">بررسی و فعال‌سازی</button><div id="licenseStatus" class="status" aria-live="polite"></div></section>
+<section class="card" style="margin-bottom:15px"><h3>فعال‌سازی نسخه حرفه‌ای دائمی</h3><p>پس از تأیید پرداخت، کد فعال‌سازی در صفحه نتیجه نمایش داده می‌شود؛ آن را ذخیره و در این بخش وارد کنید. ارسال خودکار ایمیل در نسخه فعلی فعال نیست.</p><label for="licenseKey">کد فعال‌سازی</label><input id="licenseKey" type="text" autocomplete="off" placeholder="SANAD-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"><button id="activateLicense" type="button">بررسی و فعال‌سازی</button><div id="licenseStatus" class="status" aria-live="polite"></div></section>
 <div class="grid">
 <section class="card"><div class="icon">📄</div><h3>نمایش و بررسی PDF</h3><p>انتخاب فایل و مشاهده پیش‌نمایش آن.</p><div class="filebox"><input id="viewFile" type="file" accept="application/pdf,.pdf"></div><button onclick="previewPdf()">نمایش فایل</button><div id="viewStatus" class="status" aria-live="polite"></div></section>
 <section class="card"><div class="icon">🖼️</div><h3>تبدیل تصویر به PDF</h3><p>تبدیل یک یا چند تصویر JPG و PNG به یک فایل PDF.</p><div class="filebox"><input id="images" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple></div><button onclick="imagesToPdf()">ساخت PDF</button><div id="imageStatus" class="status" aria-live="polite"></div></section>
