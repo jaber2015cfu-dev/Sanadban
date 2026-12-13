@@ -1,39 +1,41 @@
-# استقرار سندبان روی Cloudflare بدون کارت بانکی
+# استقرار سندبان روی Cloudflare با مسیر کم‌هزینه
 
-این مسیر جایگزین سرویس پولی Render است. میزبانی Pages و API با Pages Functions و دیتابیس با D1 انجام می‌شود. پلن رایگان Cloudflare محدودیت مصرف دارد؛ رایگان بودن به معنی ظرفیت نامحدود یا تضمین سرویس تجاری نیست.
+این مسیر از Cloudflare Pages و Pages Functions برای میزبانی و API و از D1 برای ذخیره سفارش‌ها و مجوزها استفاده می‌کند. پلن رایگان محدودیت مصرف دارد و برای سرویس تجاری بدون سقف یا تضمین دسترس‌پذیری نیست. برای این مسیر به Render نیاز نیست.
 
-## ۱) ساخت Pages
-1. در Cloudflare ثبت‌نام کن و وارد داشبورد شو.
-2. Workers & Pages → Create application → Pages → Connect to Git.
-3. مخزن `jaber2015cfu-dev/Sanadban` و شاخه `feature/cloudflare-free-deploy` را انتخاب کن.
-4. Framework preset را روی None بگذار، Build command را خالی بگذار و Build output directory را `/` یا `.` مطابق گزینه داشبورد قرار بده. پروژه خروجی build جداگانه ندارد.
-5. Deploy را بزن.
+## ۱) اتصال مخزن به Pages
+1. در Cloudflare وارد Workers & Pages شوید و یک Pages application از طریق اتصال Git بسازید.
+2. مخزن `jaber2015cfu-dev/Sanadban` و شاخه `main` را انتخاب کنید؛ قابلیت‌های پرداخت و API در همین شاخه قرار دارند.
+3. Framework preset را روی None بگذارید؛ Build command را خالی و Build output directory را `/` یا `.` مطابق گزینه داشبورد قرار دهید.
+4. پروژه را Deploy کنید.
 
 ## ۲) ساخت دیتابیس D1
-1. Workers & Pages → D1 SQL Database → Create database؛ نام: `sanadban-db`.
-2. فایل `cloudflare/schema.sql` را در Console دیتابیس اجرا کن.
-3. Pages project → Settings → Functions → D1 database bindings → Add binding:
+1. در بخش D1 یک دیتابیس با نام `sanadban-db` بسازید.
+2. محتوای فایل `cloudflare/schema.sql` را در Console دیتابیس اجرا کنید.
+3. در Pages project → Settings → Functions → D1 database bindings یک binding اضافه کنید:
    - Variable name: `SANADBAN_DB`
-   - D1 database: `sanadban-db`
-   سپس Save و یک بار Redeploy کن.
+   - Database: `sanadban-db`
+4. ذخیره کنید و پروژه را دوباره Deploy کنید.
 
-## ۳) متغیرهای محیطی
-در Pages project → Settings → Variables and Secrets این مقادیر را اضافه کن (برای Production و در صورت نیاز Preview):
-- `ZARINPAL_MERCHANT_ID`: شناسه پذیرنده زرین‌پال
-- `ZARINPAL_SANDBOX`: مقدار `true` برای تست؛ پس از تأیید پذیرنده و تست موفق، `false`
-- `LICENSE_SECRET`: یک مقدار تصادفی محرمانه حداقل ۳۲ نویسه؛ فقط در بخش Secret ثبت شود
-- `MONTHLY_PRICE_TOMAN`: قیمت ماهانه به تومان
-- `YEARLY_PRICE_TOMAN`: قیمت سالانه به تومان
-- `PUBLIC_BASE_URL`: آدرس HTTPS پروژه Pages، مانند `https://نام-پروژه.pages.dev`
+## ۳) تنظیم متغیرها و Secretها
+در Pages project → Settings → Variables and Secrets برای محیط Production این موارد را اضافه کنید:
+- `ZARINPAL_MERCHANT_ID`: شناسه پذیرنده زرین‌پال.
+- `ZARINPAL_SANDBOX`: ابتدا `true` برای آزمون؛ فقط پس از تکمیل پذیرندگی و تست موفق، `false`.
+- `LICENSE_SECRET`: مقدار تصادفی محرمانه حداقل ۳۲ نویسه؛ حتماً به‌صورت Secret ذخیره شود.
+- `LIFETIME_PRICE_TOMAN`: قیمت معرفی مصوب، `49000` تومان.
+- `PUBLIC_BASE_URL`: نشانی HTTPS نهایی Pages، مانند `https://your-project.pages.dev`.
 
-پس از افزودن متغیرها Redeploy کن. هرگز Merchant secret یا LICENSE_SECRET را در GitHub یا پیام عمومی قرار نده.
+در این نسخه فقط محصول خرید دائمی پشتیبانی می‌شود؛ متغیرهای قیمت ماهانه و سالانه لازم نیستند. هیچ کلید محرمانه‌ای را در GitHub، کد فرانت‌اند یا پیام عمومی قرار ندهید. پس از افزودن تنظیمات، Redeploy کنید.
 
-## ۴) بررسی
-- باز کردن `/api/health` باید `{"ok":true,"database":true}` برگرداند.
-- `/api/plans` باید تعرفه‌ها را نشان دهد.
-- ابتدا پرداخت را در حالت Sandbox آزمایش کن؛ فقط بعد از دریافت تأیید پذیرنده و بررسی تنظیمات، حالت واقعی را فعال کن.
+## ۴) بررسی فنی و پرداخت آزمایشی
+- `/api/health` باید وضعیت اتصال D1 را با `ok:true` نشان دهد.
+- `/api/plans` باید خرید دائمی را با قیمت ۴۹٬۰۰۰ تومان فعال نشان دهد.
+- خرید را ابتدا در حالت Sandbox انجام دهید و مسیر callback و اعتبارسنجی کد را آزمایش کنید.
+- تا زمانی که پذیرندگی واقعی تأیید نشده و آزمون‌های پرداخت موفق نیستند، `ZARINPAL_SANDBOX` را به `false` تغییر ندهید و وجه واقعی دریافت نکنید.
+
+## نکته مهم درباره کد فعال‌سازی
+ایمیل خریدار برای ثبت سفارش در پایگاه داده ذخیره می‌شود؛ در پیاده‌سازی فعلی ارسال خودکار ایمیل وجود ندارد. پس از تأیید پرداخت، کد فعال‌سازی در صفحه نتیجه پرداخت نمایش داده می‌شود و خریدار باید آن را ذخیره کند. برای ارسال خودکار ایمیل باید سرویس ایمیل و کلید محرمانه آن جداگانه پیکربندی و آزمایش شود.
 
 ## محدودیت‌ها
-- Cloudflare Workers/Pages Free و D1 دارای سقف مصرف‌اند و ممکن است با تغییر سیاست ارائه‌دهنده تغییر کنند.
-- این نسخه به‌جای PostgreSQL از D1/SQLite استفاده می‌کند.
-- پیش از فروش عمومی، تست پرداخت، callback، تمدید و بازیابی مجوز و سیاست پشتیبان‌گیری را کامل انجام بده.
+- Cloudflare Free و D1 سقف مصرف دارند و ممکن است با تغییر سیاست ارائه‌دهنده عوض شوند.
+- پیش از عرضه عمومی، پرداخت Sandbox، callback، تأیید سمت سرور، صدور و اعتبارسنجی مجوز و بازیابی کد را آزمایش کنید.
+- خروجی فعلی Android در GitHub Actions، APK آزمایشی Debug است؛ برای انتشار فروشگاهی باید Release امضاشده با کلید انتشار ساخته شود.
